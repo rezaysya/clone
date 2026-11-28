@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>myBCA UI Clone</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #1e293b;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .phone-frame {
+      width: 100%;
+      max-width: 390px;
+      height: 844px;
+      background-color: #F4F7FA;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+
+    @media (min-width: 450px) {
+      .phone-frame {
+        border-radius: 36px;
+        border: 8px solid #0f172a;
+      }
+    }
+
+    .bca-header {
+      background: linear-gradient(135deg, #003D79 0%, #00529C 100%);
+      height: 145px;
+      padding: 12px 20px 0 20px;
+      color: white;
+      position: relative;
+    }
+
+    .xpresi-card-thumb {
+      width: 52px;
+      height: 34px;
+      border-radius: 5px;
+      background: linear-gradient(125deg, #0077C8 0%, #00A8E8 35%, #FDB813 36%, #FDB813 65%, #E31C25 66%, #00529C 100%);
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.12);
+    }
+    .xpresi-card-thumb::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        45deg,
+        rgba(255,255,255,0.22) 0px,
+        rgba(255,255,255,0.22) 6px,
+        transparent 6px,
+        transparent 12px
+      );
+    }
+
+    .donut-ring {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      border: 14px solid #96529A;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+    }
+
+    .qris-diamond {
+      width: 52px;
+      height: 52px;
+      background: linear-gradient(180deg, #12A8E0 0%, #0077C8 100%);
+      border-radius: 14px;
+      transform: rotate(45deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0, 82, 156, 0.35);
+    }
+    .qris-diamond-inner {
+      transform: rotate(-45deg);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="phone-frame">
+    <!-- Top Header + Status Bar -->
+    <div class="bca-header">
+      <div class="flex justify-between items-center text-[13px] font-semibold tracking-tight mb-4 opacity-95">
+        <div class="flex items-center gap-1.5">
+          <span>11:29</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M12 2L4 20h16L12 2z"/>
+          </svg>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>
+          </svg>
+          <span class="w-3 h-3 rounded-full bg-sky-300 border border-white inline-block"></span>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <div class="flex items-end gap-[1.5px] h-2.5">
+            <span class="w-[2px] h-1 bg-white rounded-xs"></span>
+            <span class="w-[2px] h-1.5 bg-white rounded-xs"></span>
+            <span class="w-[2px] h-2 bg-white rounded-xs"></span>
+            <span class="w-[2px] h-2.5 bg-white rounded-xs"></span>
+          </div>
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 18c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm-4.9-2.3l1.4 1.4C9.4 16.4 10.6 16 12 16s2.6.4 3.5 1.1l1.4-1.4C15.6 14.6 13.9 14 12 14s-3.6.6-4.9 1.7zm-2.8-2.8l1.4 1.4C7.3 13 9.5 12 12 12s4.7 1 6.3 2.3l1.4-1.4C17.7 11.1 15 10 12 10s-5.7 1.1-7.7 2.9z"/>
+          </svg>
+          <div class="border border-white/80 rounded-[4px] px-1 text-[10px] leading-tight font-bold">
+            72
+          </div>
+        </div>
+      </div>
+
+      <!-- Logo myBCA & Action Icons -->
+      <div class="flex justify-between items-center">
+        <div class="text-[26px] tracking-tight leading-none select-none">
+          <span class="font-normal italic">my</span><span class="font-extrabold italic">BCA</span>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <button class="hover:opacity-80 transition" title="Halo BCA">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 13v-1a8 8 0 0116 0v1m-16 0a2 2 0 002 2h1a1 1 0 001-1v-3a1 1 0 00-1-1H6a2 2 0 00-2 2zm16 0a2 2 0 01-2 2h-1a1 1 0 01-1-1v-3a1 1 0 011-1h1a2 2 0 012 2zm-2 2v1a3 3 0 01-3 3h-3"/>
+            </svg>
+          </button>
+          <!-- Ikon Gear juga mengarah ke halaman edit.html -->
+          <a href="edit.html" class="hover:opacity-80 transition" title="Atur Nominal">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </a>
+          <button class="hover:opacity-80 transition" title="Keluar">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 3H7a2 2 0 00-2 2v14a2 2 0 002 2h8m4-9l-4-4m4 4l-4 4m4-4H9"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Account Card -->
+    <div class="px-5 -mt-9 relative z-10">
+      <div class="bg-white rounded-xl p-3.5 shadow-[0_4px_15px_rgba(0,0,0,0.06)] flex items-center justify-between border border-slate-100">
+        <div class="flex items-center gap-3">
+          <div class="xpresi-card-thumb"></div>
+          <div>
+            <p id="cardNumberText" class="text-[13px] font-semibold text-slate-700 tracking-wide">6019 - **** - **** - **38</p>
+            <p id="cardTypeText" class="text-[11px] font-medium text-slate-500 mt-0.5 uppercase">PASPOR BCA GPN XPRESI</p>
+          </div>
+        </div>
+
+        <!-- Tombol Atur membuka halaman edit.html -->
+        <a href="edit.html" class="flex items-center gap-1 text-[#0066B3] font-semibold text-[13px] hover:opacity-80">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+          <span>Atur</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Main Scrollable Content -->
+    <div class="flex-1 px-5 pt-5 pb-24 overflow-y-auto">
+      <div class="flex justify-between items-center mb-3.5">
+        <h2 class="text-[17px] font-bold text-[#0F2942]">Catatan Finansial</h2>
+        <span class="text-[14px] font-medium text-slate-400">Cashflow</span>
+      </div>
+
+      <!-- Main Cashflow Card -->
+      <div class="bg-white rounded-2xl p-5 shadow-[0_2px_14px_rgba(0,0,0,0.05)] border border-slate-100 flex flex-col items-center">
+        <div class="w-full relative mb-10">
+          <select id="monthSelect" onchange="updateChartData()" class="w-full appearance-none bg-white border border-slate-200 rounded-xl px-4 py-3 text-[15px] font-medium text-slate-700 focus:outline-none focus:border-[#0066B3] cursor-pointer"></select>
+          <div class="pointer-events-none absolute inset-y-0 right-4 flex items-center text-[#00529C]">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Donut Chart Pengeluaran -->
+        <div class="donut-ring my-2">
+          <div class="w-9 h-9 rounded-full bg-white shadow-md flex items-center justify-center absolute -top-5 border border-slate-100">
+            <div class="w-5 h-4 bg-[#1296DB] rounded-[3px] flex items-center justify-center gap-[2px]">
+              <span class="w-[2px] h-[2px] bg-white rounded-full"></span>
+              <span class="w-[2px] h-[2px] bg-white rounded-full"></span>
+              <span class="w-[2px] h-[2px] bg-white rounded-full"></span>
+            </div>
+          </div>
+
+          <p class="text-[14px] text-slate-600 font-medium">Total</p>
+          <p class="text-[14px] text-slate-600 font-medium mb-1.5">Pengeluaran</p>
+          <p id="amountText" class="text-[18px] font-extrabold text-[#003D79] tracking-tight mb-3">IDR 3,34 Jt</p>
+
+          <button onclick="toggleAmount()" class="w-11 h-8 rounded-lg border border-slate-200 flex items-center justify-center text-slate-500 hover:bg-slate-50 transition" title="Sembunyikan/Tampilkan Nominal">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+            </svg>
+          </button>
+
+          <div class="w-9 h-9 rounded-full bg-white shadow-md flex items-center justify-center absolute -bottom-5 border border-slate-100">
+            <div class="w-5 h-5 rounded-full bg-[#96529A] text-white flex items-center justify-center">
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 10h10l-3-3m3 7H7l3 3"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pagination Arrows & Dots -->
+        <div class="flex items-center justify-center gap-6 mt-12 mb-6">
+          <button class="w-10 h-10 rounded-full bg-slate-50 text-slate-300 flex items-center justify-center cursor-default">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+            </svg>
+          </button>
+
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#004A8F]"></span>
+            <span class="w-2 h-2 rounded-full bg-slate-200"></span>
+            <span class="w-2 h-2 rounded-full bg-slate-200"></span>
+          </div>
+
+          <button class="w-10 h-10 rounded-full bg-[#EDF4FB] text-[#004A8F] flex items-center justify-center hover:bg-blue-100 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+            </svg>
+          </button>
+        </div>
+
+        <a href="edit.html" class="text-[14px] font-semibold text-[#0066B3] hover:underline">
+          Lihat Detail Cashflow
+        </a>
+      </div>
+
+      <!-- Kurs Mata Uang Section -->
+      <div class="flex justify-between items-center mt-6 px-0.5">
+        <h3 class="text-[17px] font-bold text-[#0F2942]">Kurs Mata Uang</h3>
+        <svg class="w-5 h-5 text-[#0F2942]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation Bar -->
+    <div class="absolute bottom-0 inset-x-0 bg-[#00529C] text-white h-[74px] px-2 pt-2 pb-3 flex items-end justify-around z-20">
+      <button class="flex flex-col items-center gap-1 w-16">
+        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3z"/>
+        </svg>
+        <span class="text-[11px] font-semibold">Beranda</span>
+      </button>
+
+      <button class="flex flex-col items-center gap-1 w-16 text-white/75 hover:text-white">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+        </svg>
+        <span class="text-[11px] font-medium">Aktivitas</span>
+      </button>
+
+      <div class="flex flex-col items-center -mt-7">
+        <button class="qris-diamond hover:scale-105 transition">
+          <div class="qris-diamond-inner text-white">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4h6v6H4V4zm10 0h6v6h-6V4zM4 14h6v6H4v-6zm10 3h3v3h-3v-3zm3-3h3v3h-3v-3z"/>
+            </svg>
+          </div>
+        </button>
+        <span class="text-[11px] font-extrabold tracking-wider mt-2.5">QRIS</span>
+      </div>
+
+      <button class="flex flex-col items-center gap-1 w-16 text-white/75 hover:text-white relative">
+        <span class="w-2.5 h-2.5 rounded-full bg-orange-500 border border-[#00529C] absolute top-0 right-4"></span>
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9"/>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8l1.2 2.5 2.8.4-2 1.9.5 2.7L12 14.2l-2.5 1.3.5-2.7-2-1.9 2.8-.4L12 8z"/>
+        </svg>
+        <span class="text-[11px] font-medium">Untukmu</span>
+      </button>
+
+      <button class="flex flex-col items-center gap-1 w-16 text-white/75 hover:text-white">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+        </svg>
+        <span class="text-[11px] font-medium">Akun Saya</span>
+      </button>
+
+      <div class="w-32 h-1 bg-white/80 rounded-full absolute bottom-1.5 left-1/2 -translate-x-1/2"></div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "mybca_cashflow_data";
+
+    const DEFAULT_DATA = {
+      cardNumber: "6019 - **** - **** - **38",
+      cardType: "PASPOR BCA GPN XPRESI",
+      months: [
+        { id: "nov2026", label: "November 2026", amount: "IDR 3,34 Jt" },
+        { id: "okt2026", label: "Oktober 2026", amount: "IDR 4,12 Jt" },
+        { id: "sep2026", label: "September 2026", amount: "IDR 2,89 Jt" }
+      ]
+    };
+
+    const configData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || DEFAULT_DATA;
+    let isHidden = false;
+    let currentAmount = "";
+
+    function initPage() {
+      document.getElementById("cardNumberText").textContent = configData.cardNumber;
+      document.getElementById("cardTypeText").textContent = configData.cardType;
+
+      const selectEl = document.getElementById("monthSelect");
+      selectEl.innerHTML = "";
+
+      configData.months.forEach((item, index) => {
+        const option = document.createElement("option");
+        option.value = item.id;
+        option.textContent = item.label;
+        if (index === 0) option.selected = true;
+        selectEl.appendChild(option);
+      });
+
+      updateChartData();
+    }
+
+    function toggleAmount() {
+      isHidden = !isHidden;
+      const amountEl = document.getElementById("amountText");
+      amountEl.textContent = isHidden ? "IDR ••••••" : currentAmount;
+    }
+
+    function updateChartData() {
+      const selectedId = document.getElementById("monthSelect").value;
+      const found = configData.months.find(m => m.id === selectedId);
+      currentAmount = found ? found.amount : "IDR 0";
+
+      const amountEl = document.getElementById("amountText");
+      amountEl.textContent = isHidden ? "IDR ••••••" : currentAmount;
+    }
+
+    initPage();
+  </script>
+</body>
+</html>
